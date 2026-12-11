@@ -1,0 +1,48 @@
+LHC: X (3783, 2), y (3783, 1)  
+CNN parameters: 37
+=== FOLD 0 ===
+  CNN-37 [relu lr=0.01]: val=0.9627 test=0.9683
+  CNN-37 [relu lr=0.03]: val=0.9425 test=0.9499
+  CNN-37 [relu lr=0.1]: val=0.6125 test=0.5943
+  CNN-37 [tanh lr=0.01]: val=0.9371 test=0.9714
+  CNN-37 [tanh lr=0.03]: val=0.9387 test=0.9703
+  CNN-37 [tanh lr=0.1]: val=0.9436 test=0.9750
+  >> fold 0: chose relu lr=0.01 (val=0.9627) test=0.9683
+=== FOLD 1 ===
+  CNN-37 [relu lr=0.01]: val=0.9671 test=0.9562
+  CNN-37 [relu lr=0.03]: val=0.9647 test=0.9541
+  CNN-37 [relu lr=0.1]: val=0.8520 test=0.8386
+  CNN-37 [tanh lr=0.01]: val=0.9705 test=0.9391
+  CNN-37 [tanh lr=0.03]: val=0.9718 test=0.9411
+  CNN-37 [tanh lr=0.1]: val=0.9734 test=0.9425
+  >> fold 1: chose tanh lr=0.1 (val=0.9734) test=0.9425
+=== FOLD 2 ===
+  CNN-37 [relu lr=0.01]: val=0.9617 test=0.9643
+  CNN-37 [relu lr=0.03]: val=0.9583 test=0.9694
+  CNN-37 [relu lr=0.1]: val=0.5139 test=0.5293
+  CNN-37 [tanh lr=0.01]: val=0.9116 test=0.9571
+  CNN-37 [tanh lr=0.03]: val=0.9284 test=0.9645
+  CNN-37 [tanh lr=0.1]: val=0.9187 test=0.9596
+  >> fold 2: chose relu lr=0.01 (val=0.9617) test=0.9643
+=== FOLD 3 ===
+  CNN-37 [relu lr=0.01]: val=0.9539 test=0.9595
+  CNN-37 [relu lr=0.03]: val=0.9276 test=0.9395
+  CNN-37 [relu lr=0.1]: val=0.5094 test=0.5134
+  CNN-37 [tanh lr=0.01]: val=0.9503 test=0.9579
+  CNN-37 [tanh lr=0.03]: val=0.9580 test=0.9661
+  CNN-37 [tanh lr=0.1]: val=0.9615 test=0.9709
+  >> fold 3: chose tanh lr=0.1 (val=0.9615) test=0.9709
+=== FOLD 4 ===
+  CNN-37 [relu lr=0.01]: val=0.9566 test=0.9490
+  CNN-37 [relu lr=0.03]: val=0.9419 test=0.9342
+  CNN-37 [relu lr=0.1]: val=0.6527 test=0.6435
+  CNN-37 [tanh lr=0.01]: val=0.9624 test=0.9546
+  CNN-37 [tanh lr=0.03]: val=0.9685 test=0.9634
+  CNN-37 [tanh lr=0.1]: val=0.9701 test=0.9705
+  >> fold 4: chose tanh lr=0.1 (val=0.9701) test=0.9705
+
+FINAL (LHC 5-fold CV, CNN-37)
+  CNN-37 : 0.9633 +/- 0.0107   per fold: [0.9683, 0.9425, 0.9643, 0.9709, 0.9705]
+  Reference from lhc_cv.py:  QCNN-36 0.9704 +/- 0.0094 | MLP-37 0.9339 +/- 0.0082
+  gap (CNN - MLP-37) = +0.0294  ->  CNN-37 and MLP-37 TIE (gap < 0.03): the MLP was a fair classical stand-in.
+  total time: 329s

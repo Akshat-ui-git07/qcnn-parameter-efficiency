@@ -1,0 +1,42 @@
+=== PHASE 1: Training in simulation ===
+Training done (229s)
+Weights saved to lhc_trained_weights.npy
+Simulation R² on 50 test rows: 0.8529
+
+=== PHASE 2: Building Qiskit circuits ===
+Built 50 circuits (27 gates deep before transpilation)
+
+=== PHASE 3: Submitting to IBM hardware ===
+=== PHASE 1: Training in simulation ===
+Training done (209s)
+Weights saved to lhc_trained_weights.npy
+Simulation R² on 50 test rows: 0.8529
+
+=== PHASE 2: Building Qiskit circuits ===
+Built 50 circuits (27 gates deep before transpilation)
+
+=== PHASE 3: Submitting to IBM hardware ===
+Backend: ibm_marrakesh
+Transpiled. Depth of first circuit: 54
+Job submitted: db734qslf4us73db7nt0
+Waiting for results (may take 5-30 minutes in queue)...
+Results received!
+
+=== PHASE 4: Processing results ===
+  row 0: sim=-0.5450  hw=-0.4502  diff=0.0948
+  row 1: sim=-0.5382  hw=-0.4644  diff=0.0738
+  row 2: sim=0.3261  hw=0.2817  diff=0.0444
+  row 3: sim=-0.4984  hw=-0.4253  diff=0.0731
+  row 4: sim=-0.6575  hw=-0.5796  diff=0.0779
+  row 49: sim=-0.1847  hw=-0.1802  diff=0.0045
+
+==================================================
+FINAL COMPARISON (50 test rows)
+  Simulation R²: 0.8529
+  Hardware R²:    0.7761
+  Drop:           0.0768
+  Backend:        ibm_marrakesh
+  Shots/circuit:  4096
+  Circuit depth (transpiled): 54
+==================================================
+Raw data saved to lhc_hardware_results.npz

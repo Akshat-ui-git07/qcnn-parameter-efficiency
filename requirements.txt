@@ -1,0 +1,7 @@
+pennylane
+torch
+numpy
+pandas
+scikit-learn
+qiskit
+qiskit-ibm-runtime

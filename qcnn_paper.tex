@@ -1,0 +1,194 @@
+\documentclass[aps,pra,reprint,amsmath,amssymb,superscriptaddress]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+% =====================================================================
+% STATUS (v5, 10 Dec 2026): DRAFT COMPLETE. No placeholders left.
+%   Before submission: (1) Akshat reads the whole paper once and can explain it;
+%   (2) Akshat checks every number against the logs; (3) Claude confirms the
+%   (3) references verified 10 Dec; (4) endorser.
+% =====================================================================
+
+\begin{document}
+
+\title{Parameter Efficiency of a Four-Qubit Quantum Convolutional Neural Network\\
+Against Size-Matched Classical Baselines: A Reconstruction Study}
+
+\author{Akshat Verma}
+\affiliation{Independent Researcher, Dehradun Public School, Ghaziabad, India}
+
+\date{\today}
+
+\begin{abstract}
+Mahmood \textit{et al.} (arXiv:2608.28084) reported that a 36-parameter quantum convolutional neural network (QCNN) nearly matched a 3,265-parameter classical CNN on simulated LHC collision data ($R^2 = 0.9907$ versus $1.000$), but did not test a classical model of the same size. We rebuilt a 4-qubit QCNN at the same parameter count and compared it with size-matched classical models on three regression datasets using 5-fold cross-validation, and ran the trained circuit on IBM quantum hardware. On LHC, the QCNN ($R^2 = 0.970$) beat a 37-parameter MLP (0.934) but tied a 37-parameter CNN (0.963). On Airfoil, QCNN-36 scored 0.617 against 0.728 for MLP-36, and on Kin40k it scored 0.058 against 0.459 for MLP-41. On the \texttt{ibm\_marrakesh} processor, the QCNN's $R^2$ on 50 LHC test rows fell from 0.853 in simulation to 0.776. No dataset showed a parameter-efficiency advantage for this QCNN, and the results are consistent with its performance falling as the number of inputs per qubit rises.
+\end{abstract}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+% Written from Akshat's draft and notes (9 Dec); joined and edited by Claude.
+Quantum machine learning is a field that asks whether quantum models can do the same task as classical ones with fewer parameters, that is, whether the same result can be reached with a smaller model.
+
+Quantum convolutional neural networks (QCNNs) were introduced by Cong, Choi and Lukin~\cite{cong} for quantum inputs, such as recognising quantum phases of matter. Later work applied them to classical data: Mahmood \textit{et al.}~\cite{mahmood} used a 4-qubit QCNN for regression on simulated LHC collision data.
+
+Mahmood \textit{et al.} reported that a QCNN with 36 parameters nearly matched a classical CNN with 3,265 parameters, with $R^2$ of 0.9907 and 1.000 respectively. However, they did not test a classical model of the same size as the QCNN. Without this comparison, we cannot tell whether the QCNN is genuinely parameter-efficient or whether the task is simply easy enough for any small model.
+
+In this paper, we rebuilt the QCNN at the same parameter count and compared it with same-size MLPs on three datasets (LHC, Airfoil and Kin40k) using 5-fold cross-validation, and with a same-size CNN on LHC. We also ran the trained QCNN on IBM quantum hardware to measure the effect of noise, and examined whether performance depends on the number of inputs per qubit (0.5, 1.25 and 2.0 for the three datasets). We find no dataset on which the QCNN shows a parameter-efficiency advantage.
+
+% =====================================================================
+\section{Methods}
+
+\subsection{Relation to the original study}
+% Written by Akshat (10 Dec); grammar edited by Claude.
+We studied the arXiv preprint of Mahmood \textit{et al.}~\cite{mahmood}, which reported that a 36-parameter QCNN nearly matched a 3,265-parameter classical model ($R^2 = 0.9907$ and $1.000$). The code has been requested but not yet received. Dr.~Raya, one of the authors, told us the details given in the paper: 4 qubits, $RY$/$RZ$ encoding, the Adam optimizer, PennyLane with PyTorch, and an 80/20 train/test split. The learning rate, number of epochs, batch size and random seed are unknown. Our work is therefore a reconstruction, not a reproduction: our circuit is our own design with the same number of parameters, and it differs from the original in two known ways. It uses $RY$ instead of $RY$/$RZ$ encoding, and it uses 5-fold cross-validation instead of a single 80/20 split.
+
+\subsection{Datasets}
+% Written by Akshat (10 Dec); grammar edited by Claude.
+We used three datasets. The first is simulated proton--proton collision data at the LHC (3,783 rows) from Kaggle~\cite{lhcdata}, with two inputs, $p_{x1}$ and $p_{y1}$, and the target $p_{T,l1}$, the transverse momentum, which follows a simple known formula of the two inputs. The second is the NASA Airfoil Self-Noise data (1,503 rows) from the UCI repository~\cite{airfoil}, with five inputs and the sound pressure level in decibels as the target. The third is Kin40k, robot-arm kinematics data (40,000 rows)~\cite{kin40k} from a GitHub collection~\cite{uciev}, with eight inputs and the distance of the arm's end point from a target as the target. Because simulating the quantum circuit is slow, we used a random 5,000 of the Kin40k rows. Since our circuit has 4 qubits, the inputs per qubit are 0.5 for LHC, 1.25 for Airfoil and 2.0 for Kin40k.
+
+\subsection{QCNN circuit}
+% Written by Claude (10 Dec).
+Our circuit uses 4 qubits and was run on a simulator, a normal computer that acts like a perfect, noise-free quantum computer (PennyLane~\cite{pennylane} with PyTorch~\cite{pytorch}).
+
+Each input is scaled to the range 0 to $\pi$ and loaded as a rotation angle on a qubit (encoding). For LHC, $p_{x1}$ is loaded on qubits 0 and 2 and $p_{y1}$ on qubits 1 and 3. For Airfoil, the first four inputs are loaded one per qubit with $RY$ gates, and the fifth is added to qubit 0 with an $RX$ gate. For Kin40k, each qubit carries two inputs, one with an $RY$ gate and one with an $RX$ gate. The inputs are loaded again after every two blocks, so the circuit does not lose track of them (data re-uploading).
+
+The circuit then applies convolution blocks. In each block, CNOT gates link neighbouring qubits so they share information, and six $RY$ rotations act as the trainable dials. After the convolution blocks, a readout block with 12 more trainable rotations gathers the information onto qubit 0, which we measure to get the prediction (the expectation value $\langle Z_0\rangle$).
+
+With 4 convolution blocks the circuit has $4 \times 6 + 12 = 36$ trainable parameters. For Airfoil we also tested 8 and 12 blocks, giving 60 and 84 parameters.
+
+The 36 angles start at random values and are trained with the Adam optimizer, in batches of 32 rows for 150 passes through the data (epochs). When the error stops improving for 10 epochs, the learning rate is halved.
+
+\subsection{Classical models}
+% Written by Claude (10 Dec).
+To compare fairly, we trained classical models with about the same number of parameters as the QCNN (size-matched). Our main comparison is a multilayer perceptron (MLP), the simplest ordinary neural network, with one layer of hidden units. An MLP with $d$ inputs and $h$ hidden units has $h(d+2)+1$ parameters, so we chose $h = 9$ for LHC (37 parameters), $h = 5$ for Airfoil (36) and $h = 4$ for Kin40k (41). We also trained smaller and larger MLPs as reference points. All MLPs were built with scikit-learn~\cite{sklearn}.
+
+Because Mahmood \textit{et al.} used a classical CNN, we also built a small CNN with 37 parameters on LHC, to check that the MLP was not an unfair stand-in. It slides a small window (a convolution) across the two inputs before producing its answer, and was trained in PyTorch with the Adam optimizer. Finally, to test whether the shape of the network matters, we trained three deeper MLPs on LHC with the same 37 parameters spread over two or three layers.
+
+\subsection{Testing protocol}
+% Written by Claude (10 Dec).
+We tested every model with 5-fold cross-validation: the data is split into five equal parts, and each part takes one turn as the test set while the model learns from the rest, so every row is tested exactly once. Inside each turn, the remaining rows are split again into a training set (to learn from) and a validation set (to choose settings), giving 64\% training, 16\% validation and 20\% test overall. The scaling of inputs and targets was fitted on the training rows only, so nothing from the test rows leaked into training.
+
+Settings such as the learning rate were chosen using the validation set only, never the test set. Each setting was run from several random starting points (seeds) and averaged: 5 seeds for the classical models and 3 for the QCNN. The learning rates tried were 0.01, 0.03 and 0.1 on LHC and Kin40k, and 0.01 and 0.03 on Airfoil; the classical models also tried two activation functions (ReLU and tanh), and the deeper MLPs also tried 0.003. We report the mean and standard deviation of the test $R^2$ over the five folds.
+
+Before running the experiments we fixed two decision rules. Two models count as tied if their mean test $R^2$ differs by less than 0.03. The QCNN counts as having a parameter-efficiency advantage only if it is ahead by at least 0.03 and scores higher in at least 4 of the 5 folds.
+
+\subsection{Correction of an earlier error}
+% Written by Akshat (10 Dec); grammar edited by Claude.
+In an early LHC test, we gave the model an extra input $r$, built from $p_{x1}$ and $p_{y1}$:
+\begin{equation}
+r = \sqrt{p_{x1}^2 + p_{y1}^2} = p_{T,l1}.
+\end{equation}
+But $r$ is exactly the same as the target $p_{T,l1}$. The model was supposed to predict the answer, not be given it, so it was handed the answer as an input (data leakage). Because of this, the model scored $R^2 = 0.9921$, which is invalid. We threw that result away, renamed the script \texttt{train\_LEAKED.py} so it can never be used by mistake, and used only $p_{x1}$ and $p_{y1}$ after that.
+
+% =====================================================================
+\section{Results}
+
+\subsection{LHC (0.5 inputs per qubit)}
+\textit{Single split.} A first experiment on a single train/validation/test split, using an earlier version of the circuit, gave QCNN-36 $R^2 = 0.949 \pm 0.007$ (5 seeds) against $0.947 \pm 0.014$ for MLP-37, a tie. Larger references scored 0.975 (MLP-49) and 0.967 (random forest). The script for that circuit could not be recovered. Before cross-validation, the replacement circuit described in Sec.~II C had to pass a pre-set check of mean test $R^2 \geq 0.92$ on the same split; it scored 0.958.
+
+\textit{Cross-validation.} With 5-fold cross-validation, QCNN-36 scored $0.9704 \pm 0.0094$. The size-matched MLP-37 scored $0.9339 \pm 0.0082$, lower than the QCNN in all 5 folds by a mean of 0.037. MLP-49 scored $0.9510 \pm 0.0131$, a tie under the 0.03 rule (gap 0.019; lower than the QCNN in 4 of 5 folds), and MLP-3301 scored $0.9914 \pm 0.0041$. The size-matched CNN-37 scored $0.9633 \pm 0.0107$, a gap of only 0.007 to the QCNN (QCNN higher in 4 of 5 folds), which is a tie under the pre-set rule. CNN-37 itself was higher than MLP-37 in all 5 folds (mean gap 0.029). The deep 37-parameter MLPs scored $0.843 \pm 0.090$ and were unstable across folds, so they were a weaker control than the single-hidden-layer MLP.
+
+\subsection{Airfoil (1.25 inputs per qubit)}
+At 36 parameters, QCNN-36 scored $0.6166 \pm 0.0517$ against $0.7280 \pm 0.0180$ for MLP-36, a gap of 0.111. At larger sizes the gap narrowed but remained: QCNN-60 $0.7164 \pm 0.0331$ against MLP-57 $0.7901 \pm 0.0283$ (gap 0.074), and QCNN-84 $0.7343 \pm 0.0414$ against MLP-85 $0.7957 \pm 0.0253$ (gap 0.061). The QCNN was lower in all 15 paired fold comparisons. A separate diagnostic run showed that it could not fit even its own training rows well, which indicates underfitting rather than overfitting. Training for 600 instead of 150 epochs, using a constant learning rate, and removing the least important input did not close the gap. The QCNN chose the larger learning rate (0.03) in 14 of 15 cases, the edge of its grid.
+
+\subsection{Kin40k (2.0 inputs per qubit)}
+QCNN-36 scored $0.0577 \pm 0.0269$, and several individual runs scored below zero. The size-matched MLP-41 scored $0.4587 \pm 0.0630$, a gap of 0.401, and even the smaller MLP-31 scored $0.1512 \pm 0.0414$. The QCNN was lower than every MLP in all 5 folds.
+
+\begin{table}[t]
+\caption{\label{tab:results}5-fold cross-validation test $R^2$ (mean $\pm$ standard deviation over folds). ``Lower'' counts the folds in which the QCNN scored below the model in that row.}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+Dataset & Model & Params & Test $R^2$ & QCNN lower \\
+\hline
+LHC & QCNN & 36 & $0.9704 \pm 0.0094$ & -- \\
+ & MLP & 13 & $0.4920 \pm 0.1127$ & 0/5 \\
+ & MLP & 37 & $0.9339 \pm 0.0082$ & 0/5 \\
+ & CNN & 37 & $0.9633 \pm 0.0107$ & 1/5 \\
+ & Deep MLP & 37 & $0.8430 \pm 0.0897$ & 0/5 \\
+ & MLP & 49 & $0.9510 \pm 0.0131$ & 1/5 \\
+ & MLP & 3301 & $0.9914 \pm 0.0041$ & 5/5 \\
+\hline
+Airfoil & QCNN & 36 & $0.6166 \pm 0.0517$ & -- \\
+ & MLP & 36 & $0.7280 \pm 0.0180$ & 5/5 \\
+ & QCNN & 60 & $0.7164 \pm 0.0331$ & -- \\
+ & MLP & 57 & $0.7901 \pm 0.0283$ & 5/5 \\
+ & QCNN & 84 & $0.7343 \pm 0.0414$ & -- \\
+ & MLP & 85 & $0.7957 \pm 0.0253$ & 5/5 \\
+\hline
+Kin40k & QCNN & 36 & $0.0577 \pm 0.0269$ & -- \\
+ & MLP & 31 & $0.1512 \pm 0.0414$ & 5/5 \\
+ & MLP & 41 & $0.4587 \pm 0.0630$ & 5/5 \\
+ & MLP & 61 & $0.6125 \pm 0.0331$ & 5/5 \\
+ & MLP & 81 & $0.6769 \pm 0.0198$ & 5/5 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% =====================================================================
+\section{Hardware run}
+A QCNN-36 was trained in simulation on the LHC single split (seed 0, learning rate 0.03, 150 epochs) and its 36 trained angles were fixed. The same circuit was rebuilt in Qiskit~\cite{qiskit} and run on IBM's \texttt{ibm\_marrakesh} processor, selected automatically as the least busy available device, for 50 randomly chosen test rows with 4,096 shots each. After transpilation (optimization level 1) the circuit depth was 54. No error mitigation was applied.
+
+On these 50 rows, the noiseless simulation gave $R^2 = 0.853$ and the hardware gave $R^2 = 0.776$, a drop of 0.077. The MLP was not run on hardware, and the 50-row baseline (0.853) differs from the cross-validated score (0.970) because it comes from a different model (one split, one seed) evaluated on a small subset of rows. The hardware result therefore shows that noise reduced this model's accuracy by more than its largest simulated edge on LHC (0.037 over MLP-37); it does not show how a full hardware comparison between the two model types would turn out.
+
+% =====================================================================
+\section{Discussion}
+% Written by Akshat (10 Dec); merged, grammar edited and logic of para 2 corrected by Claude.
+At matched parameter counts, no dataset showed a parameter-efficiency advantage for the QCNN. On LHC, QCNN-36 beat MLP-37 (0.970 against 0.934) but tied CNN-37 (0.963) and MLP-49 (0.951). On Airfoil, the QCNN lost in all 15 comparisons, and on Kin40k it failed in all 5 folds (0.058).
+
+The results followed a pattern with the number of inputs per qubit: 0.5, 1.25 and 2.0 gave a tie, a loss and a failure. One possible reason is that crowding several inputs onto one qubit makes them harder to separate. However, we cannot prove this, because the datasets also differ in size, noise and type of target, so the pattern is a hypothesis, not a proven cause.
+
+On hardware, noise lowered the QCNN's $R^2$ by 0.077, more than its edge of 0.037 in simulation. However, the MLP was never run on hardware and only 50 rows were used, so this is not a full comparison.
+
+Finally, fewer parameters did not mean faster training: one QCNN training run on LHC took about 170 seconds, against about 2 seconds for an MLP.
+
+\subsection{Limitations}
+% Points 1-3 from Akshat's notes; list completed and worded by Claude (10 Dec).
+\begin{enumerate}
+\item Our circuit is not the original circuit of Mahmood \textit{et al.}; we never saw theirs, so ours is our own design with the same number of parameters.
+\item The classical models got more tuning tries than the QCNN: 6 settings with 5 seeds each, against 3 learning rates with 3 seeds each (4 and 2 settings on Airfoil). Extra tuning improved the QCNN by at most 0.029 on Airfoil, much less than the gaps we found.
+\item Some chosen learning rates sat at the edge of the range we tried: the QCNN chose 0.03 in 14 of 15 Airfoil cases, and CNN-37 chose 0.1 in 3 of 5 LHC folds.
+\item The size-matched CNN was tested on LHC only; Airfoil and Kin40k were compared with MLPs only.
+\item The three datasets differ in size, noise and type of target as well as in inputs per qubit, so the inputs-per-qubit pattern cannot be proven.
+\item Kin40k was cut to 5,000 of its 40,000 rows because simulating the circuit is slow.
+\item The deeper 37-parameter MLPs were unstable across folds ($0.843 \pm 0.090$), so they were a weak comparison.
+\item The script for our first LHC circuit was lost; the replacement circuit had to pass a pre-set check (0.958 against a required 0.92) before it was used.
+\item The hardware run was small: 50 rows, one trained model, one IBM device and one session, with no error mitigation, and the classical models were not run on hardware.
+\end{enumerate}
+
+\subsection{Future work}
+% Written by Akshat (10 Dec); grammar edited by Claude.
+In future work, we will keep the same dataset and the same 4-qubit circuit and feed it 2, 4, 6 and 8 inputs, to see whether the gap to a same-size MLP grows as inputs are added, and whether the QCNN can win when each qubit carries fewer inputs. This would test the inputs-per-qubit pattern directly, because nothing else would change. We also plan to run the same tests on the original circuit of Mahmood \textit{et al.} once their code becomes available.
+
+\section{Conclusion}
+% Written by Akshat (10 Dec); grammar edited by Claude.
+Mahmood \textit{et al.} claimed that a 36-parameter QCNN nearly matched a 3,265-parameter classical model. When we compared the QCNN with classical models of the same size, it tied on LHC, lost on Airfoil and failed on Kin40k, so we found no advantage at matched size. On real hardware, the drop caused by noise was bigger than the QCNN's edge in simulation. We therefore recommend that claims of quantum advantage be tested against classical models of the same size.
+
+% =====================================================================
+\section*{Use of AI tools}
+The author used Claude (Anthropic) to write the code, design the experiments and draft parts of the text. The author ran all experiments, reviewed the manuscript and takes responsibility for its content.
+
+\begin{acknowledgments}
+We thank Alfredo Raya for answering our questions about Ref.~\cite{mahmood} and for coordinating with his co-authors.
+\end{acknowledgments}
+
+\section*{Data and code availability}
+All scripts, logs and trained weights are available from the author on request.
+
+\begin{thebibliography}{99}
+\bibitem{mahmood} T.~Mahmood, Z.~ul~Abidin, I.~Luviano~Soto, and A.~Raya, ``Comparing Classical and Quantum Machine Learning for Regression in High Energy Physics Collision Data,'' arXiv:2608.28084.
+\bibitem{cong} I.~Cong, S.~Choi, and M.~D.~Lukin, ``Quantum convolutional neural networks,'' Nat. Phys. \textbf{15}, 1273 (2019).
+\bibitem{airfoil} T.~F.~Brooks, D.~S.~Pope, and M.~A.~Marcolini, ``Airfoil self-noise and prediction,'' NASA Reference Publication 1218 (1989).
+\bibitem{kin40k} M.~Seeger, C.~K.~I.~Williams, and N.~D.~Lawrence, ``Fast forward selection to speed up sparse Gaussian process regression,'' in \textit{Proc. 9th Int. Workshop on Artificial Intelligence and Statistics} (2003).
+\bibitem{lhcdata} S.~Mall, ``Proton-Proton Collision process at the Large Hadron Collider (Simulations),'' Kaggle dataset, \url{https://www.kaggle.com/datasets/shirshmall/lhc-events-ppee-ppmumu}.
+\bibitem{uciev} T.~Evans, \texttt{uci\_datasets}, GitHub repository, \url{https://github.com/treforevans/uci_datasets}.
+\bibitem{pennylane} V.~Bergholm \textit{et al.}, ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' arXiv:1811.04968.
+\bibitem{pytorch} A.~Paszke \textit{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \textit{Advances in Neural Information Processing Systems 32} (2019).
+\bibitem{sklearn} F.~Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' J. Mach. Learn. Res. \textbf{12}, 2825 (2011).
+\bibitem{qiskit} A.~Javadi-Abhari \textit{et al.}, ``Quantum computing with Qiskit,'' arXiv:2405.08810.
+\end{thebibliography}
+
+\end{document}

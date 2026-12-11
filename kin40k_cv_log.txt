@@ -1,0 +1,103 @@
+Kin40k raw: 40000 rows, 9 columns
+Columns: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'target']
+X: (40000, 8), y: (40000, 1)
+y range: [-3.9606, 3.2252], mean=0.0000, std=0.9970
+Subsampled to 5000 rows
+
+=== FOLD 0 ===
+  MLP-31 (31 params) [tanh lr=0.03]: val=0.1145 test=0.1272
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.4028 test=0.4224
+  MLP-61 (61 params) [tanh lr=0.01]: val=0.5807 test=0.5944
+  MLP-81 (81 params) [tanh lr=0.03]: val=0.6624 test=0.6877
+Kin40k raw: 40000 rows, 9 columns
+Columns: ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8', 'target']
+X: (40000, 8), y: (40000, 1)
+y range: [-3.9606, 3.2252], mean=0.0000, std=0.9970
+Subsampled to 5000 rows
+
+=== FOLD 0 ===
+  MLP-31 (31 params) [tanh lr=0.03]: val=0.1145 test=0.1272
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.4028 test=0.4224
+  MLP-61 (61 params) [tanh lr=0.01]: val=0.5807 test=0.5944
+  MLP-81 (81 params) [tanh lr=0.03]: val=0.6624 test=0.6877
+  QCNN 36p lr=0.01 seed=0: val=0.0766 test=0.0248 (613s)
+  QCNN 36p lr=0.01 seed=100: val=0.1266 test=0.1377 (650s)
+  QCNN 36p lr=0.01 seed=200: val=0.0814 test=0.0630 (657s)
+  QCNN 36p lr=0.03 seed=0: val=0.0765 test=0.0247 (626s)
+  QCNN 36p lr=0.03 seed=100: val=0.1265 test=0.1379 (655s)
+  QCNN 36p lr=0.03 seed=200: val=0.0817 test=0.0626 (738s)
+  QCNN 36p lr=0.1 seed=0: val=0.0454 test=0.0710 (296s)
+  QCNN 36p lr=0.1 seed=100: val=0.1260 test=0.0957 (286s)
+  QCNN 36p lr=0.1 seed=200: val=0.1263 test=0.1657 (312s)
+  >> QCNN fold 0: chose lr=0.1 (val=0.0992) test=0.1108
+
+=== FOLD 1 ===
+  MLP-31 (31 params) [tanh lr=0.03]: val=0.2092 test=0.2306
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.5196 test=0.5832
+  MLP-61 (61 params) [tanh lr=0.03]: val=0.6142 test=0.6701
+  MLP-81 (81 params) [tanh lr=0.01]: val=0.6420 test=0.6958
+  QCNN 36p lr=0.01 seed=1: val=0.1105 test=0.0545 (275s)
+  QCNN 36p lr=0.01 seed=101: val=-0.0364 test=-0.0105 (271s)
+  QCNN 36p lr=0.01 seed=201: val=0.0940 test=0.0912 (319s)
+  QCNN 36p lr=0.03 seed=1: val=0.1105 test=0.0540 (590s)
+  QCNN 36p lr=0.03 seed=101: val=-0.0362 test=-0.0122 (381s)
+  QCNN 36p lr=0.03 seed=201: val=-0.0021 test=-0.0220 (266s)
+  QCNN 36p lr=0.1 seed=1: val=-0.0160 test=-0.0274 (269s)
+  QCNN 36p lr=0.1 seed=101: val=0.1601 test=0.2205 (265s)
+  QCNN 36p lr=0.1 seed=201: val=0.0036 test=-0.0229 (265s)
+  >> QCNN fold 1: chose lr=0.01 (val=0.0560) test=0.0451
+
+=== FOLD 2 ===
+  MLP-31 (31 params) [tanh lr=0.03]: val=0.1341 test=0.1389
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.4041 test=0.4382
+  MLP-61 (61 params) [tanh lr=0.01]: val=0.5689 test=0.6213
+  MLP-81 (81 params) [tanh lr=0.01]: val=0.6205 test=0.6615
+  QCNN 36p lr=0.01 seed=2: val=-0.0478 test=-0.1022 (265s)
+  QCNN 36p lr=0.01 seed=102: val=-0.1209 test=-0.1461 (266s)
+  QCNN 36p lr=0.01 seed=202: val=0.0239 test=0.0042 (266s)
+  QCNN 36p lr=0.03 seed=2: val=0.0336 test=-0.0032 (267s)
+  QCNN 36p lr=0.03 seed=102: val=-0.0976 test=-0.2226 (268s)
+  QCNN 36p lr=0.03 seed=202: val=0.0246 test=0.0042 (267s)
+  QCNN 36p lr=0.1 seed=2: val=0.0706 test=0.0204 (266s)
+  QCNN 36p lr=0.1 seed=102: val=0.0820 test=0.0357 (264s)
+  QCNN 36p lr=0.1 seed=202: val=0.0516 test=0.0568 (264s)
+  >> QCNN fold 2: chose lr=0.1 (val=0.0681) test=0.0377
+
+=== FOLD 3 ===
+  MLP-31 (31 params) [relu lr=0.03]: val=0.1008 test=0.1122
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.4145 test=0.4381
+  MLP-61 (61 params) [tanh lr=0.01]: val=0.5699 test=0.6057
+  MLP-81 (81 params) [tanh lr=0.03]: val=0.6815 test=0.6937
+  QCNN 36p lr=0.01 seed=3: val=0.1230 test=0.0824 (264s)
+  QCNN 36p lr=0.01 seed=103: val=0.0312 test=0.0422 (265s)
+  QCNN 36p lr=0.01 seed=203: val=0.0854 test=0.0300 (264s)
+  QCNN 36p lr=0.03 seed=3: val=0.0793 test=0.0098 (268s)
+  QCNN 36p lr=0.03 seed=103: val=0.0509 test=0.0381 (264s)
+  QCNN 36p lr=0.03 seed=203: val=0.0843 test=0.0288 (264s)
+  QCNN 36p lr=0.1 seed=3: val=0.0445 test=0.0670 (264s)
+  QCNN 36p lr=0.1 seed=103: val=0.1194 test=0.0913 (266s)
+  QCNN 36p lr=0.1 seed=203: val=0.0579 test=0.0504 (264s)
+  >> QCNN fold 3: chose lr=0.01 (val=0.0799) test=0.0515
+
+=== FOLD 4 ===
+  MLP-31 (31 params) [tanh lr=0.03]: val=0.1370 test=0.1471
+  MLP-41 (41 params) [tanh lr=0.01]: val=0.4608 test=0.4118
+  MLP-61 (61 params) [tanh lr=0.03]: val=0.6006 test=0.5713
+  MLP-81 (81 params) [tanh lr=0.03]: val=0.6911 test=0.6458
+  QCNN 36p lr=0.01 seed=4: val=0.0847 test=0.0411 (264s)
+  QCNN 36p lr=0.01 seed=104: val=0.0098 test=-0.0073 (264s)
+  QCNN 36p lr=0.01 seed=204: val=0.0397 test=-0.0243 (265s)
+  QCNN 36p lr=0.03 seed=4: val=0.1774 test=-0.0014 (264s)
+  QCNN 36p lr=0.03 seed=104: val=0.1429 test=0.1795 (264s)
+  QCNN 36p lr=0.03 seed=204: val=-0.0007 test=-0.0472 (263s)
+  QCNN 36p lr=0.1 seed=4: val=0.1485 test=0.0960 (269s)
+  QCNN 36p lr=0.1 seed=104: val=0.0619 test=0.0192 (265s)
+  QCNN 36p lr=0.1 seed=204: val=0.0447 test=-0.0103 (284s)
+  >> QCNN fold 4: chose lr=0.03 (val=0.1065) test=0.0436
+
+FINAL (Kin40k 5-fold CV, 5000 rows subsampled, every row tested once)
+  QCNN 36p: 0.0577 +/- 0.0269  lrs=[0.1, 0.01, 0.1, 0.01, 0.03]
+  MLP-31    (  31p): 0.1512 +/- 0.0414 | gap (MLP-QCNN)=+0.0935 | QCNN lower in 5/5 folds
+  MLP-41    (  41p): 0.4587 +/- 0.0630 | gap (MLP-QCNN)=+0.4010 | QCNN lower in 5/5 folds  <-- size-matched
+  MLP-61    (  61p): 0.6125 +/- 0.0331 | gap (MLP-QCNN)=+0.5548 | QCNN lower in 5/5 folds
+  MLP-81    (  81p): 0.6769 +/- 0.0198 | gap (MLP-QCNN)=+0.6192 | QCNN lower in 5/5 folds

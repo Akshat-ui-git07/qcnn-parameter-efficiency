@@ -1,0 +1,92 @@
+LHC: X (3783, 2), y (3783, 1)
+=== STAGE 1: GATE (new circuit vs old 0.949) ===
+  gate seed 0: val=0.9762 test=0.9300 (260s)
+  gate seed 1: val=0.9770 test=0.9716 (300s)
+  gate seed 2: val=0.9614 test=0.9633 (168s)
+  gate seed 3: val=0.9523 test=0.9654 (185s)
+  gate seed 4: val=0.9549 test=0.9590 (171s)
+GATE: test mean=0.9579 sd=0.0145 (old circuit: 0.9490 +/- 0.0070; need >= 0.92)
+GATE PASSED. Starting cross-validation.
+
+=== FOLD 0 ===
+  MLP-13 (13 params) [tanh lr=0.01]: val=0.5874 test=0.5965
+  MLP-37 (37 params) [tanh lr=0.03]: val=0.9211 test=0.9450
+  MLP-49 (49 params) [relu lr=0.01]: val=0.9738 test=0.9673
+  MLP-3300 (3301 params) [relu lr=0.01]: val=0.9960 test=0.9952
+  QCNN 36p lr=0.01 seed=0: val=0.9389 test=0.9732 (174s)
+  QCNN 36p lr=0.01 seed=100: val=0.9702 test=0.9759 (167s)
+  QCNN 36p lr=0.01 seed=200: val=0.9749 test=0.9479 (165s)
+  QCNN 36p lr=0.03 seed=0: val=0.9684 test=0.9490 (163s)
+  QCNN 36p lr=0.03 seed=100: val=0.9730 test=0.9391 (161s)
+  QCNN 36p lr=0.03 seed=200: val=0.9764 test=0.9779 (162s)
+  QCNN 36p lr=0.1 seed=0: val=0.9655 test=0.9773 (163s)
+  QCNN 36p lr=0.1 seed=100: val=0.9647 test=0.9681 (169s)
+  QCNN 36p lr=0.1 seed=200: val=0.9465 test=0.9823 (167s)
+  >> QCNN fold 0: chose lr=0.03 (val=0.9726) test=0.9554
+=== FOLD 1 ===
+  MLP-13 (13 params) [tanh lr=0.03]: val=0.6172 test=0.6163
+  MLP-37 (37 params) [tanh lr=0.03]: val=0.9560 test=0.9421
+  MLP-49 (49 params) [relu lr=0.01]: val=0.9591 test=0.9649
+  MLP-3300 (3301 params) [relu lr=0.01]: val=0.9925 test=0.9923
+  QCNN 36p lr=0.01 seed=1: val=0.9739 test=0.9826 (163s)
+  QCNN 36p lr=0.01 seed=101: val=0.9451 test=0.9742 (161s)
+  QCNN 36p lr=0.01 seed=201: val=0.9618 test=0.9710 (160s)
+  QCNN 36p lr=0.03 seed=1: val=0.9675 test=0.9729 (161s)
+  QCNN 36p lr=0.03 seed=101: val=0.9779 test=0.9772 (163s)
+  QCNN 36p lr=0.03 seed=201: val=0.9807 test=0.9689 (165s)
+  QCNN 36p lr=0.1 seed=1: val=0.9768 test=0.9657 (161s)
+  QCNN 36p lr=0.1 seed=101: val=0.9709 test=0.9641 (160s)
+  QCNN 36p lr=0.1 seed=201: val=0.9692 test=0.9504 (161s)
+  >> QCNN fold 1: chose lr=0.03 (val=0.9754) test=0.9730
+=== FOLD 2 ===
+  MLP-13 (13 params) [tanh lr=0.01]: val=0.4797 test=0.5275
+  MLP-37 (37 params) [tanh lr=0.03]: val=0.9130 test=0.9247
+  MLP-49 (49 params) [tanh lr=0.01]: val=0.9396 test=0.9337
+  MLP-3300 (3301 params) [relu lr=0.01]: val=0.9950 test=0.9955
+  QCNN 36p lr=0.01 seed=2: val=0.9313 test=0.9726 (160s)
+  QCNN 36p lr=0.01 seed=102: val=0.9695 test=0.9603 (161s)
+  QCNN 36p lr=0.01 seed=202: val=0.9802 test=0.9676 (160s)
+  QCNN 36p lr=0.03 seed=2: val=0.9246 test=0.9788 (161s)
+  QCNN 36p lr=0.03 seed=102: val=0.9680 test=0.9104 (161s)
+  QCNN 36p lr=0.03 seed=202: val=0.8609 test=0.9304 (163s)
+  QCNN 36p lr=0.1 seed=2: val=0.9287 test=0.9653 (160s)
+  QCNN 36p lr=0.1 seed=102: val=0.9194 test=0.9415 (162s)
+  QCNN 36p lr=0.1 seed=202: val=0.9105 test=0.9572 (163s)
+  >> QCNN fold 2: chose lr=0.01 (val=0.9603) test=0.9668
+=== FOLD 3 ===
+  MLP-13 (13 params) [tanh lr=0.1]: val=0.3044 test=0.3382
+  MLP-37 (37 params) [tanh lr=0.03]: val=0.9319 test=0.9269
+  MLP-49 (49 params) [relu lr=0.01]: val=0.9492 test=0.9473
+  MLP-3300 (3301 params) [relu lr=0.01]: val=0.9892 test=0.9898
+  QCNN 36p lr=0.01 seed=3: val=0.9782 test=0.9704 (160s)
+  QCNN 36p lr=0.01 seed=103: val=0.9827 test=0.9794 (192s)
+  QCNN 36p lr=0.01 seed=203: val=0.9849 test=0.9804 (268s)
+  QCNN 36p lr=0.03 seed=3: val=0.9857 test=0.9778 (252s)
+  QCNN 36p lr=0.03 seed=103: val=0.9807 test=0.9593 (161s)
+  QCNN 36p lr=0.03 seed=203: val=0.9831 test=0.9809 (161s)
+  QCNN 36p lr=0.1 seed=3: val=0.9707 test=0.9635 (160s)
+  QCNN 36p lr=0.1 seed=103: val=0.9846 test=0.9840 (161s)
+  QCNN 36p lr=0.1 seed=203: val=0.9782 test=0.9672 (160s)
+  >> QCNN fold 3: chose lr=0.03 (val=0.9832) test=0.9727
+=== FOLD 4 ===
+  MLP-13 (13 params) [tanh lr=0.1]: val=0.4550 test=0.3817
+  MLP-37 (37 params) [tanh lr=0.03]: val=0.9388 test=0.9310
+  MLP-49 (49 params) [tanh lr=0.03]: val=0.9506 test=0.9419
+  MLP-3300 (3301 params) [relu lr=0.01]: val=0.9891 test=0.9844
+  QCNN 36p lr=0.01 seed=4: val=0.9742 test=0.9742 (160s)
+  QCNN 36p lr=0.01 seed=104: val=0.9631 test=0.9851 (164s)
+  QCNN 36p lr=0.01 seed=204: val=0.9720 test=0.9831 (161s)
+  QCNN 36p lr=0.03 seed=4: val=0.9788 test=0.9842 (161s)
+  QCNN 36p lr=0.03 seed=104: val=0.9805 test=0.9874 (162s)
+  QCNN 36p lr=0.03 seed=204: val=0.9785 test=0.9812 (161s)
+  QCNN 36p lr=0.1 seed=4: val=0.9696 test=0.9811 (161s)
+  QCNN 36p lr=0.1 seed=104: val=0.9785 test=0.9850 (161s)
+  QCNN 36p lr=0.1 seed=204: val=0.9851 test=0.9827 (165s)
+  >> QCNN fold 4: chose lr=0.03 (val=0.9793) test=0.9843
+
+FINAL (LHC 5-fold CV, every row tested once)
+  QCNN 36p: 0.9704 +/- 0.0094  lrs=[0.03, 0.03, 0.01, 0.03, 0.03]
+  MLP-13    (  13p): 0.4920 +/- 0.1127 | gap (MLP-QCNN)=-0.4784 | QCNN lower in 0/5 folds
+  MLP-37    (  37p): 0.9339 +/- 0.0082 | gap (MLP-QCNN)=-0.0365 | QCNN lower in 0/5 folds  <-- size-matched
+  MLP-49    (  49p): 0.9510 +/- 0.0131 | gap (MLP-QCNN)=-0.0194 | QCNN lower in 1/5 folds
+  MLP-3300  (3301p): 0.9914 +/- 0.0041 | gap (MLP-QCNN)=+0.0210 | QCNN lower in 5/5 folds

@@ -1,0 +1,24 @@
+  fold 0 QCNN 60p lr=0.1 seed=0: val=0.7416 test=0.7918 (120s)
+  fold 0 QCNN 60p lr=0.1 seed=100: val=0.7357 test=0.7635 (197s)
+  fold 0 QCNN 60p lr=0.1 seed=200: val=0.7451 test=0.7699 (116s)
+>> fold 0: lr 0.1 val=0.7408 vs lr 0.03 val=0.7090 -> WIN
+  fold 1 QCNN 60p lr=0.1 seed=1: val=0.7505 test=0.7305 (118s)
+  fold 1 QCNN 60p lr=0.1 seed=101: val=0.7939 test=0.7728 (157s)
+  fold 1 QCNN 60p lr=0.1 seed=201: val=0.7749 test=0.7551 (158s)
+>> fold 1: lr 0.1 val=0.7731 vs lr 0.03 val=0.7223 -> WIN
+  fold 2 QCNN 60p lr=0.1 seed=2: val=0.7369 test=0.7591 (132s)
+  fold 2 QCNN 60p lr=0.1 seed=102: val=0.7308 test=0.7874 (123s)
+  fold 2 QCNN 60p lr=0.1 seed=202: val=0.7540 test=0.7803 (120s)
+>> fold 2: lr 0.1 val=0.7405 vs lr 0.03 val=0.7187 -> WIN
+  fold 3 QCNN 60p lr=0.1 seed=3: val=0.7402 test=0.7028 (120s)
+  fold 3 QCNN 60p lr=0.1 seed=103: val=0.6855 test=0.6727 (122s)
+  fold 3 QCNN 60p lr=0.1 seed=203: val=0.7336 test=0.7370 (121s)
+>> fold 3: lr 0.1 val=0.7198 vs lr 0.03 val=0.7313 -> no
+  fold 4 QCNN 60p lr=0.1 seed=4: val=0.7402 test=0.5929 (126s)
+  fold 4 QCNN 60p lr=0.1 seed=104: val=0.7973 test=0.6993 (124s)
+  fold 4 QCNN 60p lr=0.1 seed=204: val=0.7267 test=0.6343 (129s)
+>> fold 4: lr 0.1 val=0.7548 vs lr 0.03 val=0.7582 -> no
+
+SUMMARY: lr 0.1 beat lr 0.03 on validation in 3/5 folds (need >=4 to extend grid)
+  val  mean: lr0.1=0.7458 vs lr0.03=0.7279
+  test mean: lr0.1=0.7300 vs lr0.03=0.7164  (report only, not for selection)
